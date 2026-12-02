@@ -34,7 +34,7 @@ jobs:
 
       - name: Configure Windows Web App routing
         shell: pwsh
-        run: |
+        run: npm install
           @'
           <?xml version="1.0" encoding="utf-8"?>
           <configuration>
