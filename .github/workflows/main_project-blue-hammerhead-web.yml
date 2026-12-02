@@ -22,7 +22,7 @@ jobs:
 
       - name: Install dependencies
         working-directory: frontend
-        run: npm ci
+        run: npm install
 
       - name: Build React application
         working-directory: frontend
@@ -34,7 +34,7 @@ jobs:
 
       - name: Configure Windows Web App routing
         shell: pwsh
-        run: npm install
+        run: npm ci
           @'
           <?xml version="1.0" encoding="utf-8"?>
           <configuration>
