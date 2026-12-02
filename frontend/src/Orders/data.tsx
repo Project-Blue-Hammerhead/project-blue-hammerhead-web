@@ -1,4 +1,4 @@
-export default {
+const data = {
   orders: [
     {
       _id: 1,
@@ -38,3 +38,5 @@ export default {
     },
   ],
 };
+
+export default data;
