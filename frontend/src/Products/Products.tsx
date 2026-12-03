@@ -1,30 +1,33 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 
+type Rating = {
+    id: number;
+    stars: number;
+    userName: string;
+    review: string;
+};
+
 type Product = {
     id: number;
     name: string;
     description: string;
     brand: string;
     price: number;
-    rating: number;
-    numberOfReviews: number;
-    imageUrl: string;
+    ratings: Rating[];
+    imageUrl?: string;
 };
 
 const emptyProducts: Product[] = [];
 
 function Products() {
-    const [products, setProducts]: [Product[], (products: Product[]) => void] =
-        useState(emptyProducts);
+    const [products, setProducts] = useState<Product[]>(emptyProducts);
 
     useEffect(() => {
         axios
-            .get<Product[]>("http://localhost:5015/catalog", {
-                headers: {
-                    "Content-Type": "application/json",
-                },
-            })
+            .get<Product[]>(
+                "https://project-blue-hammerhead-api-cub3ehaqdvfjhkcx.swedencentral-01.azurewebsites.net/catalog"
+            )
             .then((response) => setProducts(response.data))
             .catch((error) => console.log(error));
     }, []);
@@ -35,18 +38,32 @@ function Products() {
                 {products.map((product) => (
                     <li key={product.id}>
                         <div className="product">
-                            <img
-                                className="product-image"
-                                src={product.imageUrl}
-                                alt="product"
-                            />
+                            {product.imageUrl && (
+                                <img
+                                    className="product-image"
+                                    src={product.imageUrl}
+                                    alt={product.name}
+                                />
+                            )}
                             <div className="product-name">
                                 <a href="product.html">{product.name}</a>
                             </div>
-                            <div className="product-brand">{product.brand}</div>
-                            <div className="product-price">{product.price}</div>
+                            <div className="product-brand">
+                                {product.brand}
+                            </div>
+                            <div className="product-price">
+                                ${product.price.toFixed(2)}
+                            </div>
                             <div className="product-rating">
-                                {product.rating} Stars ({product.numberOfReviews} reviews)
+                                {product.ratings.length > 0
+                                    ? `${(
+                                          product.ratings.reduce(
+                                              (sum, rating) => sum + rating.stars,
+                                              0
+                                          ) / product.ratings.length
+                                      ).toFixed(1)} Stars`
+                                    : "No ratings"}{" "}
+                                ({product.ratings.length} reviews)
                             </div>
                         </div>
                     </li>
